@@ -113,7 +113,7 @@ export function WelcomeEmptyState({
               Instant URL &amp; WhatsApp Export
             </h3>
             <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-              Share read-to-import group links or clean WhatsApp settlement summaries in one tap.
+              Share ready-to-import group links or clean WhatsApp settlement summaries in one tap.
             </p>
           </div>
         </div>

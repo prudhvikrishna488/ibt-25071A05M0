@@ -36,7 +36,7 @@ interface ComputedEdge {
 }
 
 const SVG_WIDTH = 720;
-const SVG_HEIGHT = 440;
+const SVG_HEIGHT = 468;
 const CENTER_X = SVG_WIDTH / 2;
 const CENTER_Y = SVG_HEIGHT / 2;
 const NODE_RADIUS = 24;
@@ -510,8 +510,8 @@ export function SettlementFlowGraph({
 
             const balPillW = Math.max(58, balLabel.length * 6.8 + 14);
             const labelAbove = node.labelDy < 0;
-            const nameY = labelAbove ? node.y - 46 : node.y + 40;
-            const balY = labelAbove ? node.y - 34 : node.y + 47;
+            const nameY = labelAbove ? node.y - 57 : node.y + 40;
+            const balY = labelAbove ? node.y - 50 : node.y + 47;
 
             return (
               <g

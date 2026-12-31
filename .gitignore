@@ -3,4 +3,5 @@ dist
 .vite
 coverage
 *.local
+*.tsbuildinfo
 .DS_Store

@@ -251,17 +251,9 @@ export function SettlementFlowGraph({
           }}
         >
           <defs>
-            <filter id="flow-glow" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="3.2" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-
             <radialGradient id="settled-aura" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#10b981" stopOpacity="0.24" />
-              <stop offset="70%" stopColor="#10b981" stopOpacity="0.06" />
+              <stop offset="0%" stopColor="#10b981" stopOpacity="0.12" />
+              <stop offset="70%" stopColor="#10b981" stopOpacity="0.03" />
               <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
             </radialGradient>
 
@@ -328,8 +320,9 @@ export function SettlementFlowGraph({
                           key={deg}
                           cx={CENTER_X + r2 * Math.cos(rad)}
                           cy={CENTER_Y + r2 * Math.sin(rad)}
-                          r="2.6"
-                          fill={idx % 2 === 0 ? '#10b981' : '#34d399'}
+                          r="2.4"
+                          fill="#10b981"
+                          fillOpacity={idx % 2 === 0 ? 0.75 : 0.45}
                           initial={{
                             cx: CENTER_X + r1 * Math.cos(rad),
                             cy: CENTER_Y + r1 * Math.sin(rad),
@@ -409,43 +402,35 @@ export function SettlementFlowGraph({
                 key={transfer.id}
                 style={{ opacity: edgeOpacity, transition: 'opacity 180ms ease' }}
               >
-                {/* Soft base glow curve */}
-                <path
-                  d={pathD}
-                  fill="none"
-                  stroke="#6366f1"
-                  strokeOpacity={isHighlighted ? 0.22 : 0.08}
-                  strokeWidth={isHighlighted ? 6 : 3}
-                  filter="url(#flow-glow)"
-                />
-
                 {/* Primary directional curve */}
                 <path
                   d={pathD}
                   fill="none"
                   stroke="#6366f1"
-                  strokeWidth={isHighlighted ? 2.2 : 1.5}
+                  strokeOpacity={isHighlighted ? 0.7 : 0.45}
+                  strokeWidth={isHighlighted ? 2 : 1.4}
                   markerEnd={`url(#arrow-${transfer.id})`}
                 />
 
-                {/* Animated flowing dash overlay */}
+                {/* Subtle animated directional dash */}
                 {!shouldReduceMotion && isHighlighted && (
                   <motion.path
                     d={pathD}
                     fill="none"
-                    stroke="#a5b4fc"
-                    strokeWidth="2.2"
+                    stroke="#818cf8"
+                    strokeOpacity={0.55}
+                    strokeWidth="1.6"
                     strokeDasharray="6 10"
                     initial={{ strokeDashoffset: 0 }}
                     animate={{ strokeDashoffset: -32 }}
-                    transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
+                    transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
                   />
                 )}
 
-                {/* Flowing pulse particle along the Bezier curve */}
+                {/* Subtle directional travel dot along the Bezier curve */}
                 {!shouldReduceMotion && isHighlighted && (
-                  <circle r="3.6" fill="#34d399" filter="url(#flow-glow)">
-                    <animateMotion dur="2.4s" repeatCount="indefinite" path={pathD} />
+                  <circle r="2.8" fill="#6366f1" fillOpacity="0.85">
+                    <animateMotion dur="2.6s" repeatCount="indefinite" path={pathD} />
                   </circle>
                 )}
 

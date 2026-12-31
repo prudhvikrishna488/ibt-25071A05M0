@@ -29,7 +29,7 @@ export function WelcomeEmptyState({
         className="w-full rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#111827]/90 p-6 sm:p-10 shadow-xl shadow-slate-900/5 dark:shadow-black/30 backdrop-blur-sm"
       >
         <div className="flex flex-col items-center text-center">
-          <div className="relative mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-emerald-500 text-white shadow-lg shadow-indigo-500/25">
+          <div className="relative mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-sm">
             <ArrowRightLeft className="h-8 w-8" />
             <span className="absolute -right-1.5 -top-1.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white ring-4 ring-white dark:ring-[#111827]">
               <Sparkles className="h-3.5 w-3.5" />

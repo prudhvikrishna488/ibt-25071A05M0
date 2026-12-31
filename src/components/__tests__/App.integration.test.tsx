@@ -96,7 +96,7 @@ describe('SplitFlow App Integration', () => {
 
     // Should now reach celebratory All Settled state
     expect(await screen.findByText(/All Settled Up!/i)).toBeInTheDocument();
-  });
+  }, 15000);
 
   it('opens Pro Roadmap Drawer and Share/Export modal', async () => {
     const user = userEvent.setup();

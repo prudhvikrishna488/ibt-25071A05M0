@@ -115,7 +115,7 @@ export function Sidebar({
     <aside className="hidden md:flex md:sticky md:top-0 md:h-screen md:w-72 md:shrink-0 md:flex-col border-r border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#0f172a]/90 backdrop-blur-md">
       {/* Brand Header */}
       <div className="flex items-center gap-3 border-b border-slate-200/70 dark:border-slate-800/70 px-5 py-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-emerald-500 text-white shadow-sm shadow-indigo-500/25">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs">
           <ArrowRightLeft className="h-4.5 w-4.5" />
         </div>
         <div>
